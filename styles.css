@@ -1,0 +1,41 @@
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --text:#111827; --muted:#6b7280; --accent:#2563eb;
+}
+[data-theme="dark"]{
+  --bg:#0f1724; --card:#0b1220; --text:#e6eef8; --muted:#94a3b8; --accent:#60a5fa;
+}
+*{box-sizing:border-box}
+body{font-family:Segoe UI, Roboto, Arial, sans-serif; margin:0; background:var(--bg); color:var(--text)}
+.topbar{display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1rem; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02)); border-bottom:1px solid rgba(0,0,0,0.05)}
+.brand{font-weight:700}
+.controls{display:flex; gap:0.5rem; align-items:center}
+input#search{padding:0.4rem 0.6rem; border-radius:6px; border:1px solid rgba(0,0,0,0.08)}
+button{padding:0.45rem 0.65rem; border-radius:6px; border:none; background:transparent; cursor:pointer}
+.primary{background:var(--accent); color:white}
+.container{display:flex; gap:1rem; padding:1rem}
+.sidebar{width:220px; background:var(--card); border-radius:8px; padding:1rem; box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+.menu{display:flex; flex-direction:column; gap:0.4rem; margin-top:0.6rem}
+.menu button{background:transparent; text-align:left; padding:0.4rem; border-radius:6px}
+.menu button.active{background:rgba(37,99,235,0.08); color:var(--accent)}
+.main-area{flex:1; display:flex; flex-direction:column; gap:1rem}
+.carousel-area{height:220px; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); display:flex; align-items:center; justify-content:center}
+.carousel{position:relative; width:320px; height:180px}
+.carousel .item{position:absolute; left:50%; top:50%; transform-origin:0 0; width:96px; height:96px; margin:-48px 0 0 -48px; border-radius:50%; background:var(--card); display:flex; align-items:center; justify-content:center; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.08); cursor:pointer}
+.contact-list{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:0.6rem}
+.contact-list li{background:var(--card); padding:0.6rem; border-radius:8px; display:flex; justify-content:space-between; align-items:center}
+.contact-actions{display:flex; gap:0.4rem}
+.modal{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(2,6,23,0.45)}
+.modal.hidden{display:none}
+.modal-content{background:var(--card); padding:1rem; border-radius:8px; width:420px}
+label{display:block; margin:0.4rem 0}
+input, textarea, select{width:100%; padding:0.4rem; border-radius:6px; border:1px solid rgba(0,0,0,0.06)}
+.modal-actions{display:flex; gap:0.5rem; justify-content:flex-end; margin-top:0.5rem}
+.dropdown{position:absolute; right:1rem; top:3.6rem; background:var(--card); border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.08); padding:0.5rem}
+.dropdown.hidden{display:none}
+.profile{position:relative}
+
+@media (max-width:800px){
+  .container{flex-direction:column}
+  .sidebar{width:100%; order:2}
+  .carousel-area{order:1}
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Agenda de Contactos</title>
+		<link rel="stylesheet" href="css/styles.css">
+	</head>
+	<body>
+		<header class="topbar">
+			<div class="brand">Agenda de Contactos</div>
+			<div class="controls">
+				<input id="search" placeholder="Buscar contactos..." aria-label="buscar" />
+				<button id="themeToggle" title="Cambiar tema">Tema</button>
+				<div class="profile">
+					<button id="profileBtn">Perfil</button>
+					<div id="profileMenu" class="dropdown hidden">
+						<div class="profile-info">
+							<strong id="profileName">Usuario</strong>
+							<div id="profileEmail">email@ejemplo.com</div>
+						</div>
+						<button id="logoutBtn">Cerrar sesión</button>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<main class="container">
+			<aside class="sidebar">
+				<button id="addContactBtn" class="primary">+ Nuevo contacto</button>
+				<nav class="menu">
+					<button data-filter="all" class="active">Todos</button>
+					<button data-filter="archived">Archivados</button>
+					<button data-filter="spam">Spam</button>
+					<button data-filter="blocked">Bloqueados</button>
+				</nav>
+				<div class="order-controls">
+					<label>Orden:</label>
+					<select id="orderSelect">
+						<option value="name">Nombre</option>
+						<option value="created_at">Recientes</option>
+						<option value="order_index">Personalizado</option>
+					</select>
+				</div>
+			</aside>
+
+			<section class="main-area">
+				<section class="carousel-area">
+					<div id="carousel" class="carousel"></div>
+				</section>
+
+				<section class="list-area">
+					<ul id="contactList" class="contact-list"></ul>
+				</section>
+			</section>
+		</main>
+
+		<!-- Modal: Add/Edit Contact -->
+		<div id="contactModal" class="modal hidden">
+			<div class="modal-content">
+				<h3 id="modalTitle">Nuevo contacto</h3>
+				<form id="contactForm">
+					<input type="hidden" name="id" />
+					<label>Nombre<input name="name" required /></label>
+					<label>Teléfono<input name="phone" required /></label>
+					<label>Email<input name="email" type="email" /></label>
+					<label>Dirección<input name="address" /></label>
+					<label>Notas<textarea name="notes"></textarea></label>
+					<div class="modal-actions">
+						<button type="submit" class="primary">Guardar</button>
+						<button type="button" id="cancelBtn">Cancelar</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<script src="js/app.js"></script>
+	</body>
+</html>
